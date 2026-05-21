@@ -117,5 +117,31 @@ class HashMap
     end
     false
   end
+
+  def remove(key)
+    hash_code = hash(key)
+    bucket_index = hash_code % @capacity
+    bucket = @buckets[bucket_index]
+
+    current = bucket
+
+    while current
+      if current.key == key
+        removed_value = current.value
+        next_node = current.next_node
+        current = next_node
+        return removed_value
+      end
+
+      if current.next_node.key == key
+        removed_value = current.next_node.value
+        current.next_node = current.next_node.next_node
+        return removed_value
+      end
+
+      current = current.next_node
+    end
+    nil
+  end
 end
 
