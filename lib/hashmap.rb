@@ -37,7 +37,7 @@ class HashMap
     node = Node.new(key, value)
 
     # Store if bucket/index location is empty
-    if bucket.empty?
+    if bucket.nil?
       bucket = node
     end
 
@@ -47,16 +47,21 @@ class HashMap
       # if key is matched override the value
       if current.key == key
         current.value = value
+        # increase count for every key added to a bucket/index
+        @size += 1
+        return
+      end
+
+      if current.next_node == nil
+        # if no key is found, add reference to the new node to the 
+        # last node in the bucket
+        current.next_node = node
+        # increase count for every key added to a bucket/index
+        @size += 1
+        return
       end
       current = current.next_node
     end
-
-    # if no key is found, add reference to the new node to the 
-    # last node in the bucket
-    current.next_node = node
-
-    # increase count for every key added to a bucket/index
-    @size += 1
   end
 
   def get(key)
