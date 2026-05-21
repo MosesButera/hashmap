@@ -100,5 +100,22 @@ class HashMap
       end
     end
   end
+
+  def has?(key)
+    hash_code = hash(key)
+    bucket_index = hash_code % @capacity
+    bucket = @buckets[bucket_index]
+
+    current = bucket
+
+    while current
+      if current.key == key
+        return true
+      end
+
+      current = current.next_node
+    end
+    false
+  end
 end
 
