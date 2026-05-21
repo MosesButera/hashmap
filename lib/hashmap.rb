@@ -153,7 +153,6 @@ class HashMap
     keys = []
 
     @buckets.each do |bucket|
-
       current = bucket
 
       while current
@@ -162,8 +161,24 @@ class HashMap
         current = current.next_node
       end
     end
-    
+
     keys
+  end
+
+  def values
+    values = []
+    
+    @buckets.each do |bucket|
+      current = bucket
+
+      while current
+        values << current.value
+
+        current = current.next_node
+      end
+    end
+
+    values
   end
 end
 
