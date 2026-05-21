@@ -180,5 +180,24 @@ class HashMap
 
     values
   end
+
+  def entries
+    all_entries = []
+    single_entry = []
+
+    @buckets.each do |bucket|
+      current = bucket
+
+      while current
+        single_entry << current.key << current.value
+        all_entries << single_entry
+        # reset sing_entry 
+        single_entry = []
+        current = current.next_node
+      end
+    end
+
+    all_entries
+  end
 end
 
