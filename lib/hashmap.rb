@@ -12,7 +12,18 @@ class HashMap
     @size = 0
   end
 
+  def hash(key)
+    return puts "Enter valid key" unless key.is_a?(String) 
 
+    hash_code = 0
+    prime_number = 31
+
+    key.each_char do |char|
+      hash_code = prime_number * hash_code + char.ord
+    end
+
+    hash_code
+  end
 
 end
 
