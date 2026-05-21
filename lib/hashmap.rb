@@ -84,13 +84,13 @@ class HashMap
   end
 
   def needs_resize?
-    @size > @capacity * @load_factor
+    @size >= @capacity * @load_factor
   end
 
   def resize!
     # create a copy for buckets array before erasing and creating new array
     old_buckets = @buckets
-    @capacity = @capacity * 2
+    @capacity *= 2
     @buckets = Array.new(@capacity)
     @size = 0
 
