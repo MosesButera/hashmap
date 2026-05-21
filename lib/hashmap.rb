@@ -26,6 +26,11 @@ class HashMap
   end
 
   def set(key, value)
+
+    if needs_resize?
+      resize!
+    end
+
     hash_code = hash(key)
     bucket_index = hash_code % @capacity
     bucket = @buckets[bucket_index]
