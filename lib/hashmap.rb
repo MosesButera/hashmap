@@ -54,5 +54,22 @@ class HashMap
     @size += 1
   end
 
+  def get(key)
+    hash_code = hash(key)
+    bucket_index = hash_code % @capacity
+    bucket = @buckets[bucket_index]
+
+    current = bucket
+
+    while current
+      if current.key == key
+        return current.value
+      end
+
+      current = current.next_node
+    end
+
+    nil
+  end
 end
 
