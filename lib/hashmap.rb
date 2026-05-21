@@ -135,8 +135,12 @@ class HashMap
       if current.key == key
         removed_value = current.value
         next_node = current.next_node
-        current = next_node
+        @buckets[bucket_index] = next_node
         return removed_value
+      end
+
+      if current.next_node == nil
+        return nil
       end
 
       if current.next_node.key == key
