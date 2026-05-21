@@ -148,5 +148,22 @@ class HashMap
     @buckets = Array.new(@capacity)
     @size = 0
   end
+
+  def keys
+    keys = []
+
+    @buckets.each do |bucket|
+
+      current = bucket
+
+      while current
+        keys << current.key
+
+        current = current.next_node
+      end
+    end
+    
+    keys
+  end
 end
 
