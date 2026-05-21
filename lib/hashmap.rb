@@ -143,5 +143,10 @@ class HashMap
     end
     nil
   end
+
+  def clear
+    @buckets = Array.new(@capacity)
+    @size = 0
+  end
 end
 
