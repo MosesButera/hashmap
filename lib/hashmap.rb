@@ -3,7 +3,7 @@
 require_relative "node"
 
 class HashMap
-  attr_accessor :size
+  attr_accessor :size, :capacity
   
   def initialize
     @capacity = 16
@@ -38,7 +38,9 @@ class HashMap
 
     # Store if bucket/index location is empty
     if bucket.nil?
-      bucket = node
+      @buckets[bucket_index] = node
+      # increase count for every key added to a bucket/index
+      @size += 1
     end
 
     current = bucket
@@ -47,8 +49,6 @@ class HashMap
       # if key is matched override the value
       if current.key == key
         current.value = value
-        # increase count for every key added to a bucket/index
-        @size += 1
         return
       end
 
@@ -60,6 +60,7 @@ class HashMap
         @size += 1
         return
       end
+
       current = current.next_node
     end
   end
@@ -93,7 +94,7 @@ class HashMap
     @buckets = Array.new(@capacity)
     @size = 0
 
-    # iterate through all the nodes in the bucket array
+    # iterate through all the nodes in the bucket array and rehash
     old_buckets.each do |bucket|
       current = bucket
       
