@@ -8,7 +8,7 @@ class HashMap
   def initialize
     @capacity = 16
     @load_factor = 0.75 
-    @bucket = Array.new(@capacity)
+    @buckets = Array.new(@capacity)
     @size = 0
   end
 
@@ -23,6 +23,35 @@ class HashMap
     end
 
     hash_code
+  end
+
+  def set(key, value)
+    hash_code = hash(key)
+    bucket_index = hash_code % @capacity
+    bucket = @buckets[bucket_index]
+    node = Node.new(key, value)
+
+    # Store if bucket/index location is empty
+    if bucket.empty?
+      bucket = node
+    end
+
+    current = bucket
+    
+    while current
+      # if key is matched override the value
+      if current.key == key
+        current.value = value
+      end
+      current = current.next_node
+    end
+
+    # if no key is found, add reference to the new node to the 
+    # last node in the bucket
+    current.next_node = node
+
+    # increase count for every key added to a bucket/index
+    @size += 1
   end
 
 end
