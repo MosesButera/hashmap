@@ -75,5 +75,25 @@ class HashMap
   def needs_resize?
     @size > @capacity * @load_factor
   end
+
+  def resize!
+    # create a copy for buckets array before erasing and creating new array
+    old_buckets = @buckets
+    @capacity = @capacity * 2
+    @buckets = Array.new(@capacity)
+    @size = 0
+
+    # iterate through all the nodes in the bucket array
+    old_buckets.each do |bucket|
+      current = bucket
+      
+      # traverse single bucket node and store in a newly created bucket
+      while current
+        set(current.key, current.value)
+
+        current = current.next_node
+      end
+    end
+  end
 end
 
