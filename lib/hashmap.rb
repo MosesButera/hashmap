@@ -71,5 +71,9 @@ class HashMap
 
     nil
   end
+
+  def needs_resize?
+    @size > @capacity * @load_factor
+  end
 end
 
